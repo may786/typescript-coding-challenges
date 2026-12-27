@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {groupBy,mergeRanges,uniqueBy,frequency,binarySearch,paginate,debounce,totalByCurrency} from '../src/challenges.ts';
+test('group items by key',()=>assert.deepEqual(groupBy(['ax','by','az'],x=>x[0]).get('a'),['ax','az']));
+test('merge overlapping ranges',()=>assert.deepEqual(mergeRanges([[6,9],[1,4],[3,5]]),[[1,5],[6,9]]));
+test('reject reversed range',()=>assert.throws(()=>mergeRanges([[4,1]])));
+test('stable uniqueness',()=>assert.deepEqual(uniqueBy([{id:1},{id:1},{id:2}],x=>x.id),[{id:1},{id:2}]));
+test('count normalized words',()=>assert.equal(frequency('RED, red blue').get('red'),2));
+test('binary search edge cases',()=>{assert.equal(binarySearch([1,3,5],5),2);assert.equal(binarySearch([],5),-1)});
+test('pagination',()=>{assert.deepEqual(paginate([1,2,3],2,2),[3]);assert.throws(()=>paginate([],0,2))});
+test('debounce latest argument',async()=>{let out:number[]=[];const f=debounce((x:number)=>out.push(x),5);f(1);f(2);await new Promise(r=>setTimeout(r,30));assert.deepEqual(out,[2])});
+test('currency totals',()=>assert.equal(totalByCurrency([{currency:'AED',cents:25},{currency:'AED',cents:75}]).get('AED'),100));
